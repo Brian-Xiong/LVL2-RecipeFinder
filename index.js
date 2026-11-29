@@ -56,11 +56,12 @@ function suggestedRecipeClick(event) {
 }
 
 function renderRecantlyViewed() {
-    const recentlyViewedArray = JSON.parse(localStorage.getItem("recentlyViewed"));
+  const recentlyViewedArray = JSON.parse(localStorage.getItem("recentlyViewed")) || []; // if there are no previously saved data (aka a user's first time), set recentlyViewedArray to an empty array
 
-    if (recentlyViewedArray.length === 0 ) {
-        return; // don't need to update the section if there are no recently viewed recipes, or if the current recipe is already in the recently viewed list
-    }
+  if (recentlyViewedArray.length === 0 ) {
+    return; // don't need to update the section if there are no recently viewed recipes, or if the current recipe is already in the recently viewed list
+  }
+
   // otherwise display the recently viewed recipes on the page
   const recentlyViewed = document.getElementById("recently-viewed-recipes-list");
   recentlyViewed.innerHTML = "";
