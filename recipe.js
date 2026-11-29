@@ -282,7 +282,7 @@ function recentlyViewedRecipeClick(event) {
 
 function saveRecipe(idMeal) {
     // to avoid duplicates in recently viewed section.  Check if the current recipe is already in the recently viewed list, don't need to store it into local storage again
-    const recentlyViewedArray = JSON.parse(localStorage.getItem("recentlyViewed"));
+  const recentlyViewedArray = JSON.parse(localStorage.getItem("recentlyViewed")) || []; // if there are no previously saved data (aka a user's first time), set recentlyViewedArray to an empty array
 
     // ensure there are no dupicates
     if (recentlyViewedArray.includes(idMeal)) {
