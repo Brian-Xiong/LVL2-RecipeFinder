@@ -43,8 +43,13 @@ function searchClick() {
 
 
 
-  const recipeName = document.getElementById("search-input");
-  window.location.href = `recipe.html?name=${recipeName}`;
+  const recipeName = document.getElementById("search-input").value.trim();
+
+  if (!recipeName)
+    return;
+
+  window.location.href = `recipe.html?name=${encodeURIComponent(recipeName)}`;
+
 } // TODO create a search results page
 
 function autocomplete() {
