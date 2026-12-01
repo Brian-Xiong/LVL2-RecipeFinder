@@ -13,15 +13,32 @@ function renderHeader() {
   // add event listener to the all recipes button
 //  const allRecipesBtn = document.getElementById("all-recipes-button");
 //  allRecipesBtn.addEventListener("click", allRecipesClick);
-
-  const input = document.getElementById("search-input");
-  input.addEventListener("input", autocomplete); // whenever the user inputs or deletes from the searchbar, display relevant recipes
-
   // add event listener to the all recipes button
+
   const contactBtn = document.getElementById("contact-button");
   contactBtn.addEventListener("click", contactClick);
 
+  // add event listener on the search box
+  const searchInput = document.getElementById("search-input");
+  const searchList = document.getElementById("search-list");
+  searchInput.addEventListener("input", autocomplete); // whenever the user inputs or deletes from the searchbar, display relevant recipes
 
+  // Hide the dropdown when clicking anywhere outside the textbox or list
+  document.addEventListener("click", (event) => {
+    const clickedInsideInput = searchInput.contains(event.target);
+    const clickedInsideList = searchList.contains(event.target);
+
+    if (!clickedInsideInput && !clickedInsideList) {
+      searchList.style.display = "none";
+    }
+  });
+
+  // show the dropdown if the user clicks back into the input
+  searchInput.addEventListener("focus", () => {
+    if (searchInput.value.trim() !== "" && searchList.children.length > 0) {
+      searchList.style.display = "block";
+    }
+  });
 
 
 } // TODO add all recipes
