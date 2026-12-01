@@ -14,7 +14,7 @@ async function renderSuggestedRecipes() {
 
 function fetchRandomRecipe() {
   const recipeList = "https://www.themealdb.com/api/json/v1/1/random.php";
-  fetch(recipeList)
+  return fetch(recipeList)
     .then((response) => { 
       if (!response.ok) { 
         throw new Error("Couldn't find any suggested recipes"); 
