@@ -1,6 +1,6 @@
 // wire up the search button to connect the index page to the recipe page with fetchRecipe
 renderSuggestedRecipes(); // get the user started with 4 random recipes
-renderRecantlyViewed();
+renderRecentlyViewed(); // display any previously viewed recipes
 
 async function renderSuggestedRecipes() {
   // make 4 api calls asynchronously 
@@ -55,7 +55,7 @@ function suggestedRecipeClick(event) {
     window.location.href = `recipe.html?name=${encodeURIComponent(recipeName)}`;
 }
 
-function renderRecantlyViewed() {
+function renderRecentlyViewed() {
   const recentlyViewedArray = JSON.parse(localStorage.getItem("recentlyViewed")) || []; // if there are no previously saved data (aka a user's first time), set recentlyViewedArray to an empty array
 
   if (recentlyViewedArray.length === 0 ) {

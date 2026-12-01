@@ -72,6 +72,18 @@ function autocomplete() {
       return response.json();
     })
     .then((list) => {
+      // handle the case when the inputted string yields no results from the API
+      if (!list.meals) {
+        searchList.innerHTML = `
+          <div class="search-recipe-card">
+              <div class="search-recipe-info">
+                <h4 class="search-recipe-name">No Recipes found</h4>
+              </div>
+            </div>
+          `;
+        return;
+      }
+
       // "list" returns a maximum of 25 items, but I think 25 items is too much.  So I will display a maximum of 10 items.
       // Use Math.min because sometimes the list length might be less thdn 10 and we don't want the lopo to run longer than the list length
       for (let i = 0; i < Math.min(list.meals.length, 10); i++) { 
