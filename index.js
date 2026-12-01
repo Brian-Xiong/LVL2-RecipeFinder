@@ -5,15 +5,15 @@ renderRecantlyViewed();
 async function renderSuggestedRecipes() {
   // make 4 api calls asynchronously 
   await Promise.all([
-    fetchRandomRecipe(`https://www.themealdb.com/api/json/v2/1/randomselection.php`),
-    fetchRandomRecipe(`https://www.themealdb.com/api/json/v2/1/randomselection.php`),
-    fetchRandomRecipe(`https://www.themealdb.com/api/json/v2/1/randomselection.php`),
-    fetchRandomRecipe(`https://www.themealdb.com/api/json/v2/1/randomselection.php`)
+    fetchRandomRecipe(),
+    fetchRandomRecipe(),
+    fetchRandomRecipe(),
+    fetchRandomRecipe()
   ]);
 }
 
-function fetchRandomRecipe () {
-  const recipeList = `https://www.themealdb.com/api/json/v2/1/randomselection.php`;
+function fetchRandomRecipe() {
+  const recipeList = "https://www.themealdb.com/api/json/v1/1/random.php";
   fetch(recipeList)
     .then((response) => { 
       if (!response.ok) { 
