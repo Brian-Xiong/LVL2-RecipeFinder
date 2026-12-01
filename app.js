@@ -13,7 +13,6 @@ function renderHeader() {
   // add event listener to the all recipes button
 //  const allRecipesBtn = document.getElementById("all-recipes-button");
 //  allRecipesBtn.addEventListener("click", allRecipesClick);
-  // add event listener to the all recipes button
 
   const contactBtn = document.getElementById("contact-button");
   contactBtn.addEventListener("click", contactClick);
@@ -89,7 +88,7 @@ function autocomplete() {
       return response.json();
     })
     .then((list) => {
-      // handle the case when the inputted string yields no results from the API
+      // if the inputted string yields no results from the API
       if (!list.meals) {
         searchList.innerHTML = `
           <div class="search-recipe-card">

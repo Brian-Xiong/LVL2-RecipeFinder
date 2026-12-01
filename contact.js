@@ -6,7 +6,7 @@ function renderForm() {
   homeBtn.addEventListener("click", sendClick);
 }
 
-function sendClick() {
+function sendClick(event) {
     event.preventDefault(); // stop the page from refreshing when submitting a form 
     document.getElementById("confirm")?.remove(); // remove any previous "message sent" messages 
 
