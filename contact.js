@@ -87,7 +87,7 @@ function sendClick(event) {
     const confirmText = document.createElement("p");
     confirmText.className = "confirm";
     confirmText.id = "confirm";
-    confirmText.innerHTML = `✅ Message has been sent!`;
+    confirmText.textContent = `✅ Message has been sent!`;
 
     user.appendChild(confirmText);
     contactForm.reset();  // Clears the fields in the form

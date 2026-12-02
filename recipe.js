@@ -3,17 +3,17 @@
 
 
 
-renderPage(); // Run the API call when the page loads
+renderPage();
 
 
 function renderPage() {
-    const params = new URLSearchParams(window.location.search);
-    const recipeName = params.get("name"); // Get the recipe name from the URL
+  const params = new URLSearchParams(window.location.search);
+  const recipeName = params.get("name"); // Get the recipe name from the URL
 
-    if (recipeName) {
-        const url = `https://www.themealdb.com/api/json/v1/1/search.php?s=${recipeName}`
-        fetchRecipe(url);
-    }
+  if (recipeName) {
+      const url = `https://www.themealdb.com/api/json/v1/1/search.php?s=${recipeName}`
+      fetchRecipe(url);
+  }
 }
 
 function fetchRecipe(url) {
