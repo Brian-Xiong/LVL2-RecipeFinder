@@ -64,7 +64,7 @@ function searchClick() {
   if (!recipeName)
     return;
 
-  window.location.href = `recipe.html?name=${encodeURIComponent(recipeName)}`;
+  window.location.href = `search.html?name=${encodeURIComponent(recipeName)}`;
 
 } // TODO create a search results page
 
