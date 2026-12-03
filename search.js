@@ -1,3 +1,5 @@
+// DELETE THIS.  FOR testing use: http://127.0.0.1:5500/search.html?name=pi
+
 renderPage();
 
 function renderPage() {
@@ -21,16 +23,20 @@ function fetchRecipes(url) {
       }
       return response.json();
     })
-
-    // this will run as long as the previous .then() is successful
     .then((recipeList) => {
+      // check if the API returned any recipes
+      if (!recipeList.meals) {
+        const display = document.getElementById("results-recipes-list");
+        display.textContent = `No recipes found`;
+        return;
+      }
+
       renderResults(recipeList.meals); // put list of results recipes on the page
       renderRecentlyViewed(); // put list of recently viewed recipes on the page
-//      saveRecipe(recipeList.meals[0].idMeal);; // Save this recipe to local storage so we can later display it on the recently viewed list
     })
     .catch((error) => { // This triggers when a promise anywhere earlier in this chain is rejected
-      const display = document.getElementById("recipe-name");
-      display.textContent = `There was an error retrieving the recipe: ${error.message}`;
+      const display = document.getElementById("results-recipes-list");
+      display.textContent = `There was an error retrieving the recipes: ${error.message}`;
     }
   );
 } 
