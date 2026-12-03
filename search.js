@@ -75,7 +75,7 @@ function renderResults(recipesList) {
 
 function resultsRecipeClick(event) {
   const recipeName = event.currentTarget.querySelector(".results-recipe-name").textContent;
-  fetchRecipe(`https://www.themealdb.com/api/json/v1/1/search.php?s=${recipeName}`);
+  window.location.href = `recipe.html?name=${encodeURIComponent(recipeName)}`;
 }
 
 
@@ -130,5 +130,4 @@ function renderRecentlyViewed() {
 
 function recentlyViewedRecipeClick(event) {
   const recipeName = event.currentTarget.querySelector(".recently-viewed-recipe-name").textContent;
-  fetchRecipe(`https://www.themealdb.com/api/json/v1/1/search.php?s=${recipeName}`);
-}
+  window.location.href = `recipe.html?name=${encodeURIComponent(recipeName)}`;}
