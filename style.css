@@ -432,6 +432,11 @@ footer {
     border-radius: 10px;
 }
 
+.results-empty {
+    font-size: 50px;
+    text-align: center;
+}
+
 /* Contact Page*/
 .contact-section {
     width: fit-content; /* Hugs the exact width of your form */

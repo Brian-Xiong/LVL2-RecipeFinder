@@ -1,6 +1,7 @@
 // DELETE THIS.  FOR testing use: http://127.0.0.1:5500/search.html?name=pi
 
 renderPage();
+renderRecentlyViewed(); // put list of recently viewed recipes on the page
 
 function renderPage() {
     const params = new URLSearchParams(window.location.search);
@@ -26,13 +27,13 @@ function fetchRecipes(url) {
     .then((recipeList) => {
       // check if the API returned any recipes
       if (!recipeList.meals) {
-        const display = document.getElementById("results-recipes-list");
+        const display = document.getElementById("results-empty");
         display.textContent = `No recipes found`;
         return;
       }
 
-      renderResults(recipeList.meals); // put list of results recipes on the page
-      renderRecentlyViewed(); // put list of recently viewed recipes on the page
+      // put list of results recipes on the page
+      renderResults(recipeList.meals); 
     })
     .catch((error) => { // This triggers when a promise anywhere earlier in this chain is rejected
       const display = document.getElementById("results-recipes-list");
