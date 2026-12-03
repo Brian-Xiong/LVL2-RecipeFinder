@@ -24,10 +24,7 @@ function fetchRecipes(url) {
 
     // this will run as long as the previous .then() is successful
     .then((recipeList) => {
-//DELETE THIS      renderRecipe(recipeList.meals[0]); // put the recipe information on the page
-console.log("YAY!!!!!!!!!!!!");
-console.log(recipeList.meals);
-      renderResults(recipeList.meals); // put list of recommended recipes on the page
+      renderResults(recipeList.meals); // put list of results recipes on the page
       renderRecentlyViewed(); // put list of recently viewed recipes on the page
 //      saveRecipe(recipeList.meals[0].idMeal);; // Save this recipe to local storage so we can later display it on the recently viewed list
     })
@@ -46,59 +43,31 @@ console.log(recipeList.meals);
 
 // each card wil include the recipe name, image, and a link to the recipe page.
 
-function renderResults(results) {
-  // this function will display up to four recipes that share the same category
-  const recipeListsByCategory = `https://www.themealdb.com/api/json/v1/1/search.php?s=${results}`;
-  const array = [recipe.idMeal]; // this array will hold our references to our current recipe and related recipes.  We will check against this array to ensure we don't find any duplicate recipes
+function renderResults(recipesList) {
+    const resultsRecipesList = document.getElementById("results-recipes-list");
 
-  fetch(recipeListsByCategory)
-    .then((response) => { 
-      if (!response.ok) { 
-        throw new Error("Couldn't find any recommended recipes"); 
-      }
-      return response.json();
-    })
-    .then((list) => {
-      // randomly find 4 recipes from our total list of recommended recipes by category
-      const recommendedRecipesList = document.getElementById("recommended-recipes-list");
-      recommendedRecipesList.innerHTML = "";
+    // list all of the recipes in the response
+    for (let i = 0; i < recipesList.length; i++) {
+    // create a card and add the random recipe's information
+    const listItem = document.createElement("li");
+    listItem.className = "results-recipe";
+    listItem.id = "results-recipe";
+    listItem.addEventListener("click", resultsRecipeClick);
 
-      for (let i = 0; i < 4; i++) {
-        const targetedIndex = Math.floor(Math.random() * list.meals.length); 
+    listItem.innerHTML =  `
+        <div class="results-recipe-card">
+        <h4 class="results-recipe-name">${recipesList[i].strMeal}</h4>
+        <img id="results-recipe-image" src = ${recipesList[i].strMealThumb}>
+        </div>
+    `;
 
-        // check to make sure that we don't have any duplicate recipe's based on the propety: idMeal
-        if (array.includes(list.meals[targetedIndex].idMeal)) { 
-          i--; // if there is a duplicate, randomize again and check if this new recipe is in the array again
-          continue;
-        }
-        array.push(list.meals[targetedIndex].idMeal);
-
-        // create a card and add the random recipe's information
-        const listItem = document.createElement("li");
-        listItem.className = "recommended-recipe";
-        listItem.id = "recommended-recipe";
-        listItem.addEventListener("click", recommendedRecipeClick);
-
-        listItem.innerHTML =  `
-          <div class="recommended-recipe-card">
-            <h4 class="recommended-recipe-name">${list.meals[targetedIndex].strMeal}</h4>
-            <img id="recommended-recipe-image" src = ${list.meals[targetedIndex].strMealThumb}>
-          </div>
-        `;
-
-        // add the recipe name and recipe image to the card
-        recommendedRecipesList.appendChild(listItem);
-      }
-    })
-    .catch((error) => { // This triggers when a promise anywhere earlier in this chain is rejected
-      const display = document.getElementById("recommended-recipes");
-      display.textContent = `There was an error retrieving recommended recipes: ${error.message}`;
+    // add the recipe name and recipe image to the card
+    resultsRecipesList.appendChild(listItem);
     }
-  );
-} 
+}
 
-function recommendedRecipeClick(event) {
-  const recipeName = event.currentTarget.querySelector(".recommended-recipe-name").textContent;
+function resultsRecipeClick(event) {
+  const recipeName = event.currentTarget.querySelector(".results-recipe-name").textContent;
   fetchRecipe(`https://www.themealdb.com/api/json/v1/1/search.php?s=${recipeName}`);
 }
 
@@ -115,7 +84,7 @@ function renderRecentlyViewed() {
   // otherwise display the recently viewed recipes on the page
   const recentlyViewed = document.getElementById("recently-viewed-recipes-list");
   recentlyViewed.innerHTML = "";
-console.log("Recently Viewed Recipes:");
+
   for (let i = 0; i < recentlyViewedArray.length; i++) {
     // get the recipe information from the API for each of the recipes
     const recipeUrl = `https://www.themealdb.com/api/json/v1/1/lookup.php?i=${recentlyViewedArray[i]}`;
