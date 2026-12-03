@@ -381,8 +381,8 @@ footer {
     border-radius: 10px;
 }
 
-/* Search Page*/
-.search-recipes {
+/* Search Results Page*/
+.results-recipes {
     max-width: 1500px;
     margin: 20px auto;
     padding: 20px;
@@ -391,7 +391,7 @@ footer {
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
 
-#search-recipes-list {
+#results-recipes-list {
     justify-content: space-evenly;
     display: flex;
     flex-direction: row;
@@ -402,7 +402,7 @@ footer {
     gap: 15px;
 }
 
-.search-recipe-card {
+.results-recipe-card {
     width: 300px;
     min-width: 140px;
     max-width: 800px;
@@ -419,13 +419,13 @@ footer {
     box-shadow: 0 0 5px rgba(255, 0, 0, 0.1);
 }
 
-.search-recipe-card:hover {
+.results-recipe-card:hover {
     transform: scale(1.03);
     box-shadow: 0 4px 12px rgba(255, 0, 0, 0.2);
     cursor: pointer;
 }
 
-#search-recipe-image {
+#results-recipe-image {
     width: 100px;
     height: 100px;
     object-fit: cover;

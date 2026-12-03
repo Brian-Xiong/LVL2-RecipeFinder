@@ -18,10 +18,11 @@
 
                 <!-- Search bar with a search button -->
                 <div class="search-container">
-                    <input type="text" maxlength="50" id="search-input" placeholder="Search">
-                    <a>
-                        <button type="button" id="search-button" href="/recipe.html">Search</button>
-                    </a>
+                    <div class="search-input-wrapper">
+                        <input type="text" maxlength="50" id="search-input" placeholder="Search" autocomplete="off">
+                        <ul id="search-list" class="search-list"></ul>
+                    </div>
+                <button type="button" id="search-button">Search</button>
                 </div>
             </div>
 
@@ -32,9 +33,9 @@
 
         <main>
             <!-- Search Results -->
-            <section id="search-recipes" class="search-recipes">
+            <section id="results-recipes" class="results-recipes">
                 <h3>Search Results</h3>
-                <ol id="search-recipes-list" class="search-recipes-list">
+                <ol id="results-recipes-list" class="results-recipes-list">
                     <!-- Search results will be dynamically added here -->
                 </ol>
             </section>

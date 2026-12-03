@@ -6,8 +6,7 @@ function renderPage() {
     const recipeName = params.get("name"); // Get the recipe name from the URL
 
     if (recipeName) {
-//        const url = `https://www.themealdb.com/api/json/v1/1/search.php?s=${recipeName}`
-        const url = `https://www.themealdb.com/api/json/v1/1/search.php?s=p`
+        const url = `https://www.themealdb.com/api/json/v1/1/search.php?s=${encodeURIComponent(recipeName)}`; // Encode the recipe name to handle special characters
         fetchRecipes(url);
     }
 }
@@ -26,10 +25,11 @@ function fetchRecipes(url) {
     // this will run as long as the previous .then() is successful
     .then((recipeList) => {
 //DELETE THIS      renderRecipe(recipeList.meals[0]); // put the recipe information on the page
-console.log(recipeList.meals[0]);
-      renderRecommended(recipeList.meals[0]); // put list of recommended recipes on the page
+console.log("YAY!!!!!!!!!!!!");
+console.log(recipeList.meals);
+      renderResults(recipeList.meals); // put list of recommended recipes on the page
       renderRecentlyViewed(); // put list of recently viewed recipes on the page
-      saveRecipe(recipeList.meals[0].idMeal);; // Save this recipe to local storage so we can later display it on the recently viewed list
+//      saveRecipe(recipeList.meals[0].idMeal);; // Save this recipe to local storage so we can later display it on the recently viewed list
     })
     .catch((error) => { // This triggers when a promise anywhere earlier in this chain is rejected
       const display = document.getElementById("recipe-name");
@@ -46,9 +46,9 @@ console.log(recipeList.meals[0]);
 
 // each card wil include the recipe name, image, and a link to the recipe page.
 
-function renderRecommended(recipe) {
+function renderResults(results) {
   // this function will display up to four recipes that share the same category
-  const recipeListsByCategory = `https://www.themealdb.com/api/json/v1/1/filter.php?c=${recipe.strCategory}`;
+  const recipeListsByCategory = `https://www.themealdb.com/api/json/v1/1/search.php?s=${results}`;
   const array = [recipe.idMeal]; // this array will hold our references to our current recipe and related recipes.  We will check against this array to ensure we don't find any duplicate recipes
 
   fetch(recipeListsByCategory)
@@ -103,7 +103,7 @@ function recommendedRecipeClick(event) {
 }
 
 
-///////////////////////
+
 
 function renderRecentlyViewed() {
   const recentlyViewedArray = JSON.parse(localStorage.getItem("recentlyViewed")) || []; // if there are no previously saved data (aka a user's first time), set recentlyViewedArray to an empty array
