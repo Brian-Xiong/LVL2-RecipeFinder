@@ -103,7 +103,7 @@ function recommendedRecipeClick(event) {
 }
 
 
-
+///////////////////////
 
 function renderRecentlyViewed() {
   const recentlyViewedArray = JSON.parse(localStorage.getItem("recentlyViewed")) || []; // if there are no previously saved data (aka a user's first time), set recentlyViewedArray to an empty array
@@ -115,7 +115,7 @@ function renderRecentlyViewed() {
   // otherwise display the recently viewed recipes on the page
   const recentlyViewed = document.getElementById("recently-viewed-recipes-list");
   recentlyViewed.innerHTML = "";
-
+console.log("Recently Viewed Recipes:");
   for (let i = 0; i < recentlyViewedArray.length; i++) {
     // get the recipe information from the API for each of the recipes
     const recipeUrl = `https://www.themealdb.com/api/json/v1/1/lookup.php?i=${recentlyViewedArray[i]}`;
