@@ -1,3 +1,104 @@
+
+
+/* Mobile and tablet responsiveness */
+@media (max-width: 768px) { /* Mobile override (these settings are applied when screen is 768px or smaller) */
+  
+*{  box-sizing: border-box;}
+
+  header {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px;
+  }
+
+  .header-title {
+    width: 100%;
+  }
+
+  .header-title h1 {
+    white-space: normal;
+    font-size: 24px;
+  }
+
+  .search-container {
+    width: 100%;
+  }
+
+  .search-input-wrapper {
+    flex: 1;
+    min-width: 0;
+  }
+
+  #search-input {
+    width: 100%;
+  }
+
+  #search-button {
+    width: auto;
+    padding: 0 15px;
+  }
+
+  .search-recipe-card {
+    width: 100%;
+    height: auto;
+  }
+
+  .home-btn,
+  .contact-btn {
+    width: auto;
+    height: auto;
+    padding: 12px 20px;
+  }
+
+  .recipe-details #recipe-image {
+    float: none;
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    margin: 0 auto 20px;
+    display: block;
+  }
+
+  .suggested-recipe-card,
+  .recommended-recipe-card,
+  .recently-viewed-recipe-card,
+  .results-recipe-card {
+    width: 100%;
+    max-width: 300px;
+    min-width: 0;
+  }
+
+  .contact-section,
+  .contact-form,
+  .contact-form > div,
+  .input-wrapper {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .contact-section {
+    padding: 15px;
+  }
+
+  .input,
+  .message-textarea,
+  .send-message-button {
+    width: 100%;
+  }
+
+  .results-empty {
+    font-size: 24px;
+  }
+
+  footer {
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px;
+  }
+}
+
+
 /* Universal Header Section */
 body {
     font-family: Arial, sans-serif;
