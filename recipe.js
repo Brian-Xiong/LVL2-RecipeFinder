@@ -105,6 +105,22 @@ function createInstructions(instructions) {
     .map((step) => step.trim())
     .filter((step) => step !== "");
 
+  // Create and display each instruction
+  steps.forEach((step, index) => {
+    const listItem = document.createElement("li");
+    listItem.className = "recipe-instructions";
+
+    const stepHeading = document.createElement("p");
+    stepHeading.className = "recipe-step";
+    stepHeading.textContent = steps.length > 1 ? `Step ${index + 1}` : "Instructions";
+
+    const instructionText = document.createElement("p");
+    instructionText.className = "recipe-instruction";
+    instructionText.textContent = step;
+
+    listItem.append(stepHeading, instructionText);
+    instructionsList.appendChild(listItem);
+  });
 }
 
 // function createInstructions(stringArray) {
