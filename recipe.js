@@ -86,91 +86,107 @@ function createIngredients(recipe) {
   }
 } // TODO check for the case when there are a lot of ingredients and the list is too long for the page.  Up to 20 ingredients total...so maybe have 4 columns of ingredients with 5 ingredients in each column.
 
-function createInstructions(stringArray) {
-  const colonIndexes = []; // this will hold the indexes of all the colons to slice the string
-  const periodIndexes = []; // this will hold the indexes of all the periods right before a semi-colon appears
-  const recipeArray = []; // this will hold our array of objects [(Step, Instruction), (Step, Instruction), ... ]
+function createInstructions(instructions) {
   const instructionsList = document.getElementById("instructions-list");
-  instructionsList.innerHTML = ""; 
 
+  instructionsList.innerHTML = "";
 
-  if (stringArray.includes(":")) {
-    // if the step and instruction are separated by a semicolon then get the indexes of all the colons
-    for (let i = 0; i < stringArray.length; i++) {
-      // keep track of the indexes of each of the semi-colons so that we can split the steps in the recipe 
-      if (stringArray[i] === ':') {
-        colonIndexes.push(i);
-      }
-   }
-
-    // search through the string and filter the step from the instruction
-    for (let i = 0; i < colonIndexes.length; i++) {
-      let instructionStep = "";
-      let instructionString = "";
-      
-      // this if statement takes care of the case when this is the first iteration, then get the first step
-      if (i === 0) {
-        instructionStep = stringArray.substring(0, colonIndexes[0]); // first step will be from index 0 to the index of the first colon (aka colonIndexes[0])
-
-        // get the index of the last period for our current step, so that the next step knows where to start
-        const lastPeriod = stringArray.substring(0, colonIndexes[i + 1]);
-        periodIndexes.push(lastPeriod.lastIndexOf(".") - 1); 
-
-        instructionString = stringArray.substring(2, colonIndexes[1]); // create a new substring using from index 2 (index 0 and 1 are ": ") to the next semi-colon
-        instructionString = instructionString.substring(colonIndexes[0], instructionString.lastIndexOf(".")); // using this subtring, cut out everything after the last period
-      } else {
-        instructionStep = stringArray.substring(periodIndexes[i-1] + 3, colonIndexes[i]); // next step will be from the previous period to the next semi-colon (use +3 because we want the index after ".  ")
-
-        // get the index of the last period for our current step, so that the next step knows where to start      
-        const lastPeriod = stringArray.substring(0, colonIndexes[i + 1]);
-        periodIndexes.push(lastPeriod.lastIndexOf(".") - 1); // get the index of the last period for this step, so that we have an anchor point for the next step
-
-        instructionString = stringArray.substring(colonIndexes[i], colonIndexes[i+1]); // create a new substring  to the next semi-colon
-        instructionString = instructionString.substring(1, instructionString.lastIndexOf(".")); // start from index 1 (index 0 is ":") and cut out everything after the last period
-      }
-
-      const step = {
-        step: instructionStep.trim(),
-        instruction: instructionString.trim()
-      };
-
-      recipeArray.push(step);
-    }
-  } else if (stringArray.includes("\r\n")) {
-    // if the step and instuction is separated by \r\n then each string between \r\n is its own instuction
-    const array = stringArray.split(/(?:\r?\n)+/);
-
-    for (let i = 0; i < array.length; i++) {
-      const step = {
-        step: `Step ${i + 1}`,
-        instruction: array[i]
-      };
-
-      recipeArray.push(step);
-    }
-
-    console.log(recipeArray);
-  } else {
-    console.log("Instructions DOES NOT CONTAIN ANYTHING");
-  }  
-
-
-
-  for (let i = 0; i < recipeArray.length; i++) {
-   // create a card and add the recipe's step and instruction
+  // Check for missing or empty instructions
+  if (!instructions || !instructions.trim()) {
     const listItem = document.createElement("li");
-    listItem.className = "recipe-instructions";
-
-    listItem.innerHTML =  `
-        <p class="recipe-step" >${recipeArray[i].step}</p>
-        <p class="recipe-instruction">${recipeArray[i].instruction}</p>
-        <br>
-    `;
-
-    // add the recipe step and instruction to the page
+    listItem.textContent = "No instructions available.";
     instructionsList.appendChild(listItem);
+    return;
   }
-} // TODO check for the case when the instruction steps are in organized by numbers, \r\n
+
+
+}
+
+// function createInstructions(stringArray) {
+//   const colonIndexes = []; // this will hold the indexes of all the colons to slice the string
+//   const periodIndexes = []; // this will hold the indexes of all the periods right before a semi-colon appears
+//   const recipeArray = []; // this will hold our array of objects [(Step, Instruction), (Step, Instruction), ... ]
+//   const instructionsList = document.getElementById("instructions-list");
+//   instructionsList.innerHTML = ""; 
+
+
+//   if (stringArray.includes(":")) {
+//     // if the step and instruction are separated by a semicolon then get the indexes of all the colons
+//     for (let i = 0; i < stringArray.length; i++) {
+//       // keep track of the indexes of each of the semi-colons so that we can split the steps in the recipe 
+//       if (stringArray[i] === ':') {
+//         colonIndexes.push(i);
+//       }
+//    }
+
+//     // search through the string and filter the step from the instruction
+//     for (let i = 0; i < colonIndexes.length; i++) {
+//       let instructionStep = "";
+//       let instructionString = "";
+      
+//       // this if statement takes care of the case when this is the first iteration, then get the first step
+//       if (i === 0) {
+//         instructionStep = stringArray.substring(0, colonIndexes[0]); // first step will be from index 0 to the index of the first colon (aka colonIndexes[0])
+
+//         // get the index of the last period for our current step, so that the next step knows where to start
+//         const lastPeriod = stringArray.substring(0, colonIndexes[i + 1]);
+//         periodIndexes.push(lastPeriod.lastIndexOf(".") - 1); 
+
+//         instructionString = stringArray.substring(2, colonIndexes[1]); // create a new substring using from index 2 (index 0 and 1 are ": ") to the next semi-colon
+//         instructionString = instructionString.substring(colonIndexes[0], instructionString.lastIndexOf(".")); // using this subtring, cut out everything after the last period
+//       } else {
+//         instructionStep = stringArray.substring(periodIndexes[i-1] + 3, colonIndexes[i]); // next step will be from the previous period to the next semi-colon (use +3 because we want the index after ".  ")
+
+//         // get the index of the last period for our current step, so that the next step knows where to start      
+//         const lastPeriod = stringArray.substring(0, colonIndexes[i + 1]);
+//         periodIndexes.push(lastPeriod.lastIndexOf(".") - 1); // get the index of the last period for this step, so that we have an anchor point for the next step
+
+//         instructionString = stringArray.substring(colonIndexes[i], colonIndexes[i+1]); // create a new substring  to the next semi-colon
+//         instructionString = instructionString.substring(1, instructionString.lastIndexOf(".")); // start from index 1 (index 0 is ":") and cut out everything after the last period
+//       }
+
+//       const step = {
+//         step: instructionStep.trim(),
+//         instruction: instructionString.trim()
+//       };
+
+//       recipeArray.push(step);
+//     }
+//   } else if (stringArray.includes("\r\n")) {
+//     // if the step and instuction is separated by \r\n then each string between \r\n is its own instuction
+//     const array = stringArray.split(/(?:\r?\n)+/);
+
+//     for (let i = 0; i < array.length; i++) {
+//       const step = {
+//         step: `Step ${i + 1}`,
+//         instruction: array[i]
+//       };
+
+//       recipeArray.push(step);
+//     }
+
+//     console.log(recipeArray);
+//   } else {
+//     console.log("Instructions DOES NOT CONTAIN ANYTHING");
+//   }  
+
+
+
+//   for (let i = 0; i < recipeArray.length; i++) {
+//    // create a card and add the recipe's step and instruction
+//     const listItem = document.createElement("li");
+//     listItem.className = "recipe-instructions";
+
+//     listItem.innerHTML =  `
+//         <p class="recipe-step" >${recipeArray[i].step}</p>
+//         <p class="recipe-instruction">${recipeArray[i].instruction}</p>
+//         <br>
+//     `;
+
+//     // add the recipe step and instruction to the page
+//     instructionsList.appendChild(listItem);
+//   }
+// } // TODO check for the case when the instruction steps are in organized by numbers, \r\n
 
 function renderRecommended(recipe) {
   // this function will display up to four recipes that share the same category
@@ -304,16 +320,10 @@ function saveRecipe(idMeal) {
 // I will have to figure out a way to separate the steps and instructions for this recipe.  
 // Maybe I can use the indexOf() method to find the indexes of the periods and then use those indexes to slice the string into an array of strings.  
 // Then I can loop through the array and create a card for each step and instruction.  
-// Beef Bourguignon
-// Pate Chinois
-// Big Mac
-// Red Peas Soup
-// Satee
 
-// This recipe simply says "Make and Enjoy"
-// Bread omelette
 
 // These instructions are separated by periods:
+// Big Mac (has the steps separated by periods EX: 2. asdf 3. asdf)
 // Beef and Mustard Pie 
 // Oxtail with broad beans
 // Cambodian Waffles

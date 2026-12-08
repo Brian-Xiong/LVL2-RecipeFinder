@@ -55,10 +55,6 @@ function allRecipesClick() {
 } // TODO set up All Recipes page
 
 function searchClick() {
-  // TODO create an HTML page and JS page for a search results page
-
-
-
   const recipeName = document.getElementById("search-input").value.trim();
 
   if (!recipeName)
@@ -66,7 +62,7 @@ function searchClick() {
 
   window.location.href = `search.html?name=${encodeURIComponent(recipeName)}`;
 
-} // TODO create a search results page
+}
 
 function autocomplete() {
   const input = document.getElementById("search-input").value;
