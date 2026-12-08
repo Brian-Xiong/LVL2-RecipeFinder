@@ -99,6 +99,11 @@ function createInstructions(instructions) {
     return;
   }
 
+  // Split the instructions by line breaks, trim spaces, and remove empty lines and store them in an array
+  const steps = instructions
+    .split(/\r?\n/)
+    .map((step) => step.trim())
+    .filter((step) => step !== "");
 
 }
 
