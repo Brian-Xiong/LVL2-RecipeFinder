@@ -28,6 +28,13 @@ function fetchRecipe(url) {
 
     // this will run as long as the previous .then() is successful
     .then((recipe) => {
+      // check if the API returned a recipe or not
+      if (!recipe.meals || recipe.meals.length === 0) {
+        const display = document.getElementById("recipe-name");
+        display.textContent = "No recipe found.";
+        return; // exit the function early if no recipe is found
+      }
+      
       renderRecipe(recipe.meals[0]); // put the recipe information on the page
       renderRecommended(recipe.meals[0]); // put list of recommended recipes on the page
       renderRecentlyViewed(); // put list of recently viewed recipes on the page
@@ -121,7 +128,7 @@ function createInstructions(instructions) {
     listItem.append(stepHeading, instructionText);
     instructionsList.appendChild(listItem);
   });
-}
+} // TODO 
 
 // function createInstructions(stringArray) {
 //   const colonIndexes = []; // this will hold the indexes of all the colons to slice the string
