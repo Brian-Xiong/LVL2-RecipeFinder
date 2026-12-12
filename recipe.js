@@ -34,11 +34,13 @@ function fetchRecipe(url) {
         display.textContent = "No recipe found.";
         return; // exit the function early if no recipe is found
       }
-      
-      renderRecipe(recipe.meals[0]); // put the recipe information on the page
-      renderRecommended(recipe.meals[0]); // put list of recommended recipes on the page
+
+      const meal = recipe.meals[0];
+
+      renderRecipe(meal); // put the recipe information on the page
+      renderRecommended(meal); // put list of recommended recipes on the page
       renderRecentlyViewed(); // put list of recently viewed recipes on the page
-      saveRecipe(recipe.meals[0].idMeal);; // Save this recipe to local storage so we can later display it on the recently viewed list
+      saveRecipe(meal.idMeal);; // Save this recipe to local storage so we can later display it on the recently viewed list
     })
     .catch((error) => { // This triggers when a promise anywhere earlier in this chain is rejected
       const display = document.getElementById("recipe-name");
