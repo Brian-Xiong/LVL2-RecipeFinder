@@ -40,7 +40,7 @@ function renderHeader() {
   });
 
 
-} // TODO add all recipes
+} // TODO add all recipes button
 
 function homeClick() { 
   window.location.href = `index.html`;
@@ -135,9 +135,14 @@ function autocomplete() {
 } 
 
 function searchRecipeClick(event) {
-  const recipeName = event.currentTarget.querySelector(".search-recipe-name").textContent; 
+  let recipeName = event.currentTarget.querySelector(".search-recipe-name").textContent; 
+
+  if (recipeName.includes("...")) {
+    recipeName = recipeName.replace(/\.+$/, ""); // use a regex to remove all of periods a the end of the string
+  }
+
   window.location.href = `recipe.html?name=${encodeURIComponent(recipeName)}`;
-} // TODO FIX 
+}
 
 
 
