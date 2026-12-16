@@ -1,5 +1,3 @@
-// DELETE THIS.  FOR testing use: http://127.0.0.1:5500/search.html?name=pi
-
 renderPage();
 renderRecentlyViewed(); // put list of recently viewed recipes on the page
 
@@ -13,7 +11,6 @@ function renderPage() {
         fetchRecipes(url);
     }
 }
-
 
 function fetchRecipes(url) {
     // fetch the recipe so we can display it on the page
@@ -42,14 +39,6 @@ function fetchRecipes(url) {
   );
 } 
 
-// get the string from the url 
-
-// call the API using the string to search for any recipes 
-
-// display the recipe(s) on the page with their individual cards
-
-// each card wil include the recipe name, image, and a link to the recipe page.
-
 function renderResults(recipesList) {
     const resultsRecipesList = document.getElementById("results-recipes-list");
 
@@ -77,9 +66,6 @@ function resultsRecipeClick(event) {
   const recipeName = event.currentTarget.querySelector(".results-recipe-name").textContent;
   window.location.href = `recipe.html?name=${encodeURIComponent(recipeName)}`;
 }
-
-
-
 
 function renderRecentlyViewed() {
   const recentlyViewedArray = JSON.parse(localStorage.getItem("recentlyViewed")) || []; // if there are no previously saved data (aka a user's first time), set recentlyViewedArray to an empty array
@@ -130,4 +116,5 @@ function renderRecentlyViewed() {
 
 function recentlyViewedRecipeClick(event) {
   const recipeName = event.currentTarget.querySelector(".recently-viewed-recipe-name").textContent;
-  window.location.href = `recipe.html?name=${encodeURIComponent(recipeName)}`;}
+  window.location.href = `recipe.html?name=${encodeURIComponent(recipeName)}`;
+}
